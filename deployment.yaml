@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kirito-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kirito
+  template:
+    metadata:
+      labels:
+        app: kirito
+    spec:
+      containers:
+        - name: kirito
+          image: beny94/kirito:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080

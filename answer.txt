@@ -1,0 +1,20 @@
+1. How i investigate the 5xx Errors?
+To identify the root cause of intermittent 5xx error under high traffic, i would:
+- Monitor error rate, latency and traffic patterns using metrics (e.g Prometheus and Grafana)
+- Inspect application logs using kubectl logs to detect panids, timeouts or crashes
+- Check resource usage (CPU, memory) and pod status using kubectl top pods and kubectl describe pod.
+- evaluate infrastructure components such as Ingress, Service, and node health.
+- If needed, reproduce the issue through load testing to observer system behavior under stress.
+
+2. Preventive Action, after the root cause, I would:
+- Define proper CPU and memory requests/limits.
+- Enable Horizontal Pod Autoscaler (HPA) for scaling.
+- Improve error handling and timeout configuration in the application.
+- And monitoring and alerting to detect issues early.
+
+3 Tools that i used
+- Prometheus (metrics)
+- Grafana (Monitoring dashboards)
+- Kubectl (debugging)
+- Centralized logging system
+- Load testing tools (if needeed)
